@@ -9,7 +9,7 @@
     "dev": "bun run build && bun scripts/serve.mjs",
     "build": "bun scripts/build.mjs",
     "map:compile": "bun scripts/compile-map.mjs",
-    "test": "bun test tests/data.test.js",
+    "test": "bun test tests/data.test.js tests/platform.test.js",
     "test:browser": "bun run build && playwright test",
     "check": "bun run test && bun run test:browser"
   },

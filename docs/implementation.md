@@ -74,3 +74,21 @@ standalone bundle fixture comparison on Windows.
 The source and directory names are preserved. Campus accuracy and physical-phone
 behavior have not been independently verified. Offline installation is outside
 this first release.
+
+## Platform canopy design
+
+For the requested roof on Platform 1, replacing the platform with a pavilion
+would remove its raised deck and stairs. Keep the existing platform instead and
+add an optional flat canopy to the vendored platform parser and renderer.
+
+The platform owns `roof`, `postHeight`, and `postSize`. A missing roof means
+`none`, preserving existing scenes and exports. A flat roof rests on four posts
+inside the platform's flat top, above its original deck. The same structure ID
+owns the deck, stairs, posts, roof, selection hull, and camera marks. There is no
+second destination or application overlay to keep synchronized.
+
+Validate roof dimensions, preserve them on export, expose them in the bundled
+builder inspector, and include the roof in structure height calculations. Test
+legacy scenes, import/export, invalid values, and canopy geometry in four views.
+These fields extend the pinned toolkit locally; retain them when replacing a
+scene with an export from the teammate's upstream builder.
