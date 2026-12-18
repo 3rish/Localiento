@@ -119,6 +119,12 @@ test('keyboard search, floor browsing, empty search, and about dialog', async ({
   await expect(page.locator('.destination-row')).toHaveCount(13);
   await page.getByRole('button', { name: 'About this map' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: 'Close about this map' }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.getByRole('button', { name: 'About this map' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.getByRole('button', { name: 'About this map' })).toBeFocused();
