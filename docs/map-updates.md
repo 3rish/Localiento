@@ -23,6 +23,12 @@ Keep stable building and destination IDs when editing existing places. Compiled
 owner indexes are array positions and can change after an export. A room belongs
 to a building floor; its directory entry is not an exact indoor coordinate.
 
+Platform 1 currently has a local flat-canopy extension: `roof: "flat"`,
+`postHeight: 14`, and `postSize: 2`. Keep these reviewed fields when replacing
+the scene with an upstream export. The bundled parser and builder understand
+them, but the teammate's upstream version may omit them. The platform retains
+its ID, raised deck, and stairs.
+
 ## Updating the toolkit
 
 [The vendored toolkit](../vendor/campus-map-builder/UPSTREAM.md) records the pinned

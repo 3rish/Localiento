@@ -988,6 +988,9 @@
       "width": 40,
       "depth": 40,
       "height": 6,
+      "roof": "flat",
+      "postHeight": 14,
+      "postSize": 2,
       "stairs": {
         "north": {
           "enabled": false,

@@ -1079,6 +1079,9 @@ function makeStructure(spec) {
     structure.height = source.height === undefined ? 6 : source.height;
     structure.stairs = source.stairs === undefined
       ? defaultPlatformStairs() : clonePlatformStairs(source.stairs);
+    structure.roof = source.roof === undefined ? "none" : source.roof;
+    structure.postHeight = source.postHeight === undefined ? 14 : source.postHeight;
+    structure.postSize = source.postSize === undefined ? 2 : source.postSize;
   }
   return structure;
 }
@@ -1349,6 +1352,12 @@ function validatePlatformFields(s, at, numbered, range) {
   const layout = platformLayout(s);
   if (layout.flat.width < 4) return at("stairs") + " leaves a flat top under 4 wide.";
   if (layout.flat.depth < 4) return at("stairs") + " leaves a flat top under 4 long.";
+  if (s.roof !== "none" && s.roof !== "flat") return at("roof") + " must be flat or none.";
+  if (s.roof === "flat") {
+    problem = range(s.postHeight, 6, 20, at("postHeight")) ||
+      range(s.postSize, 1.5, Math.min(4, layout.flat.width / 3, layout.flat.depth / 3), at("postSize"));
+    if (problem) return problem.message;
+  }
   if ((s.stairs.east.enabled || s.stairs.west.enabled) &&
       s.depth - (s.stairs.north.enabled ? s.stairs.north.depth : 0) -
       (s.stairs.south.enabled ? s.stairs.south.depth : 0) < 4) {
@@ -4134,6 +4143,19 @@ function buildPlatformShapes(cfg, s, options) {
       [flat.x1, flat.y1, s.height], [flat.x0, flat.y1, s.height]
     ], STRUCTURE_COLORS.highlight, meta, "slab"));
   }
+  if (s.roof === "flat") {
+    const roofBase = s.height + s.postHeight;
+    for (const x of [flat.x0, flat.x1 - s.postSize]) {
+      for (const y of [flat.y0, flat.y1 - s.postSize]) {
+        const posts = boxShapes(cfg, x, y, s.postSize, s.postSize, s.height, roofBase, colors, meta);
+        for (const post of posts) post.structurePart = "post";
+        shapes.push(...posts);
+      }
+    }
+    const roof = boxShapes(cfg, s.x, s.y, s.width, s.depth, roofBase, roofBase + 1.2, colors, meta);
+    for (const face of roof) face.structurePart = "roof";
+    shapes.push(...roof);
+  }
   return shapes;
 }
 
@@ -4521,7 +4543,7 @@ function labelAnchor(cfg, b) {
 }
 
 function structureTopZ(s) {
-  if (s.type === "platform") return s.height;
+  if (s.type === "platform") return s.roof === "flat" ? s.height + s.postHeight + 1.2 : s.height;
   const wallTop = s.wallHeight;
   if (s.roof === "none") return wallTop;
   const base = wallTop + s.postHeight;
@@ -4781,6 +4803,11 @@ function serializeStructure(s) {
     entry.width = s.width;
     entry.depth = s.depth;
     entry.height = s.height;
+    if (s.roof === "flat") {
+      entry.roof = s.roof;
+      entry.postHeight = s.postHeight;
+      entry.postSize = s.postSize;
+    }
     entry.stairs = {};
     for (const side of STRUCTURE_SIDES) {
       const stair = s.stairs && s.stairs[side] ? s.stairs[side] : {};
@@ -5396,7 +5423,8 @@ function structureNumberFieldHTML(key, label, value, min, max, step, disabled) {
 }
 
 function structureRoofFieldHTML(s) {
-  const options = s.type === "round-pavilion" ? ROUND_PAVILION_ROOFS : SQUARE_PAVILION_ROOFS;
+  const options = s.type === "platform" ? ["none", "flat"] :
+    s.type === "round-pavilion" ? ROUND_PAVILION_ROOFS : SQUARE_PAVILION_ROOFS;
   const labels = { cone: "Cone", dome: "Dome", pyramid: "Pyramid", flat: "Flat", none: "None" };
   return '<div class="field wide"><label for="s-roof">Roof</label><select id="s-roof">' +
     options.map((roof) => '<option value="' + roof + '"' +
@@ -5439,6 +5467,9 @@ function structureTypeFieldsHTML(s) {
   return structureNumberFieldHTML("width", "Width", s.width, 12, 120, 1) +
     structureNumberFieldHTML("depth", "Depth", s.depth, 12, 120, 1) +
     structureNumberFieldHTML("height", "Height", s.height, 0.5, 40, 0.5) +
+    structureRoofFieldHTML(s) +
+    structureNumberFieldHTML("postHeight", "Canopy clearance above deck", s.postHeight, 6, 20, 1, s.roof === "none") +
+    structureNumberFieldHTML("postSize", "Canopy post size", s.postSize, 1.5, 4, 0.5, s.roof === "none") +
     '<div class="field wide"><label>Stairs</label><div class="fields">' +
     STRUCTURE_SIDES.map((side) => {
       const stair = s.stairs[side];
