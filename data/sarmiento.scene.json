@@ -801,7 +801,7 @@
       "id": "I",
       "name": "PhilChi 2",
       "type": "gabled",
-      "rotation": 90,
+      "rotation": 0,
       "x": 368,
       "y": -148,
       "width": 76,
@@ -1316,8 +1316,8 @@
     {
       "id": "water-tank-1",
       "type": "water-tank",
-      "x": 436,
-      "y": -114,
+      "x": 362,
+      "y": -106,
       "rotation": 0
     }
   ]
