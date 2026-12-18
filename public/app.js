@@ -148,7 +148,6 @@ $('zoom-in').onclick = () => map.zoom(1.3);
 $('zoom-out').onclick = () => map.zoom(1 / 1.3);
 $('about-open').onclick = () => $('about').showModal();
 $('about-close').onclick = () => $('about').close();
-$('about').addEventListener('click', (event) => { if (event.target === $('about')) $('about').close(); });
 
 async function loadMap() {
   $('load-state').hidden = false;
