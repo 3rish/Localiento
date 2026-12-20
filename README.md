@@ -2,14 +2,14 @@
   <img src="public/icon.svg" width="96" height="96" alt="Localiento's burgundy compass gear over a folded campus map">
 </p>
 
-# Localiento
+<h1 align="center">Localiento</h1>
 
-An independent, student-built map of Bulacan State University's Sarmiento campus.
+<p align="center">An independent, student-built map of Bulacan State University's Sarmiento campus.
 Find a building, room, bathroom, or campus place, select a floor, and explore the
-campus from four views. Localiento opens directly onto the map.
+campus from four views. Localiento opens directly onto the map.</p>
 
-Room selections highlight their recorded floor. The map is schematic and does
-not provide exact indoor positions or walking directions.
+<p align="center">Room selections highlight their recorded floor. The map is schematic and does
+not provide exact indoor positions or walking directions.</p>
 
 ## Preview locally
 
